@@ -17,6 +17,12 @@ export default function Home() {
           >
             Open Dashboard
           </Link>
+          <Link
+            href="/agents"
+            className="rounded-lg border border-cyan-400 px-5 py-3 text-sm font-semibold text-cyan-300 transition hover:bg-cyan-400/10"
+          >
+            Open Agents UI
+          </Link>
         </div>
       </div>
     </main>

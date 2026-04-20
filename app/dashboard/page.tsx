@@ -455,7 +455,7 @@ export default function DashboardPage() {
   const anomalyRows = rows.filter((row) => row.anomaly_flag);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-10">
+    <main data-testid="dashboard-page" className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-10">
       <div className="mx-auto grid w-full max-w-7xl gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
         <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6 shadow-sm lg:sticky lg:top-6">
           <h2 className="text-lg font-semibold text-slate-900">Admin Control Panel</h2>
@@ -521,12 +521,14 @@ export default function DashboardPage() {
 
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <input
+                data-testid="csv-file-input"
                 type="file"
                 accept=".csv,text/csv"
                 onChange={handleFileChange}
                 className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-slate-900 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-slate-700"
               />
               <button
+                data-testid="run-pipeline-button"
                 type="button"
                 onClick={() => void handleProcessFile()}
                 disabled={!selectedFile || isProcessing || isRecalculating}
@@ -542,13 +544,13 @@ export default function DashboardPage() {
           </section>
 
           {errorMessage ? (
-            <p className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <p data-testid="pipeline-error" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {errorMessage}
             </p>
           ) : null}
 
           {successMessage ? (
-            <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+            <p data-testid="pipeline-success" className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
               {successMessage}
             </p>
           ) : null}

@@ -23,7 +23,7 @@ const formatCurrency = (value: number): string => {
 
 export default function DataTable({ rows }: DataTableProps) {
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section data-testid="pricing-results" className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-slate-900">Pricing Results</h2>
         <span className="text-sm text-slate-500">{rows.length} products</span>
@@ -35,7 +35,7 @@ export default function DataTable({ rows }: DataTableProps) {
         </p>
       ) : (
         <div className="mt-4 overflow-x-auto">
-          <table className="min-w-full border-collapse text-left text-sm">
+          <table data-testid="results-table" className="min-w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 text-slate-700">
                 <th className="px-3 py-2 font-semibold">Product Name</th>
@@ -51,6 +51,7 @@ export default function DataTable({ rows }: DataTableProps) {
               {rows.map((row) => (
                 <tr
                   key={row.product_id}
+                  data-testid="result-row"
                   className={`border-b border-slate-100 text-slate-700 ${
                     row.anomaly_flag ? "bg-amber-50/70" : ""
                   }`}
