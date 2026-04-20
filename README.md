@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DynaPrice Mini Project
 
-## Getting Started
+This repository now includes all requested LO deliverables:
 
-First, run the development server:
+1. Black-box and white-box testing with automated unit tests.
+2. Selenium browser automation for end-to-end validation.
+3. Basic DevOps CI/CD using GitHub Actions for a simple Python app.
+4. A simple LangGraph chatbot agent showing perception, decision, and action.
+5. A simple LangGraph multi-agent negotiation (buyer and seller) showing coordination.
+
+## Setup
+
+### Node.js app (dashboard + tests)
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Python app for CI/CD deliverable
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cd python_service
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -q
+```
 
-## Learn More
+### LangGraph agent demos
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+cd agents
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your_key_here"
+# optional model override
+# export GEMINI_MODEL="gemini-2.0-flash"
+python chatbot_agent.py
+python multi_agent_negotiation.py
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Notes:
+- Agents are now LLM-backed (Gemini) and perform intelligent perception, decision, and action.
+- `chatbot_agent.py` uses Gemini for intent perception, action planning, and final response.
+- `multi_agent_negotiation.py` uses Gemini for buyer/seller proposals each round.
+- API key is read from `GEMINI_API_KEY` (or `GOOGLE_API_KEY`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing Deliverables
 
-## Deploy on Vercel
+Detailed report:
+- `TESTING_REPORT.md`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Unit tests
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run test
+npm run test:coverage
+```
+
+Test suites:
+- `tests/unit/blackbox-boundary.test.ts`
+- `tests/unit/whitebox-basis-path.test.ts`
+
+### Selenium automation
+
+```bash
+# Keep app running in another terminal
+npm run dev
+
+# Run browser automation
+npm run e2e:selenium
+```
+
+Optional environment overrides:
+- `E2E_BASE_URL` (default: `http://localhost:3000`)
+- `E2E_CSV_PATH` (default: `demo.csv`)
+
+Selenium script:
+- `tests/selenium/dashboard-flow.mjs`
+
+## DevOps CI/CD
+
+GitHub Actions workflow:
+- `.github/workflows/python-ci-cd.yml`
+
+Pipeline behavior:
+1. CI job installs dependencies and runs pytest in `python_service`.
+2. CD job (on push to main/master) bundles `python_service` and uploads a release artifact.
+
+Simple Python app for pipeline:
+- `python_service/app.py`
+- `python_service/tests/test_app.py`
+
+## Agent Deliverables
+
+Simple agent (perception -> decision -> action):
+- `agents/chatbot_agent.py`
+
+Multi-agent system (buyer <-> seller coordination):
+- `agents/multi_agent_negotiation.py`
+
+Both are implemented with LangGraph.
